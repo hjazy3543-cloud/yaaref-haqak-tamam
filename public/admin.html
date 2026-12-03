@@ -1,0 +1,8 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>إدارة الشكاوى</title><link rel="stylesheet" href="style.css"></head>
+<body><main><div class="card"><h2>إدارة الشكاوى</h2><p class="muted">رد من هنا لو مش عايز ترد بالإيميل. افتح الصفحة بـ /admin?token=كلمة_السر</p><div id="l"></div></div></main>
+<script>
+const tk=new URLSearchParams(location.search).get('token')||'';const esc=s=>String(s||'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+async function load(){const r=await fetch('/api/admin/list?token='+encodeURIComponent(tk));if(!r.ok){l.textContent='كلمة السر غلط';return}
+const {complaints}=await r.json();l.innerHTML=complaints.map(c=>`<div class="t"><h3>${c.id}</h3><b>${esc(c.name)}</b> <small>${esc(c.contact)}</small><p style="white-space:pre-wrap">${esc(c.text)||'(صوتية)'}</p>${c.replies.map(p=>`<div class="rp">${esc(p.text)}</div>`).join('')}<textarea id="t${c.id}" rows="2" placeholder="الرد"></textarea><button class="send" onclick="rp('${c.id}')">إرسال الرد</button></div>`).join('')||'مفيش شكاوى'}
+async function rp(id){const t=document.getElementById('t'+id).value;await fetch('/api/admin/reply?token='+encodeURIComponent(tk),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,text:t})});load()}
+load()</script></body></html>

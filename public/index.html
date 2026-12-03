@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>يعرف حقك تمام</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0b4538" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><div><h1>يعرف حقك تمام</h1><p>مساعدك القانوني بالذكاء الاصطناعي</p></div></div>
+  <nav class="tabs" role="tablist">
+    <button class="tab on" data-tab="ask">اسأل المحامي الذكي</button>
+    <button class="tab" data-tab="complain">إحنا معاك</button>
+    <button class="tab" data-tab="track">متابعة شكواي</button>
+  </nav>
+</header>
+<main>
+<section id="ask" class="pane on">
+  <div id="chat" class="chat"></div>
+  <div id="chips" class="chips"></div>
+  <form id="askForm" class="composer">
+    <textarea id="q" rows="1" placeholder="اكتب سؤالك هنا..."></textarea>
+    <button type="button" id="micQ" class="icon" aria-label="إملاء بالصوت"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f5c4a" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+    <button class="send" aria-label="إرسال">إرسال</button>
+  </form>
+  <div class="foot"><span>الأسئلة محفوظة على جهازك بس.</span><button id="clearChat" class="link" type="button">مسح المحادثة</button></div>
+</section>
+
+<section id="complain" class="pane">
+  <div class="card">
+    <h2>إحنا معاك</h2>
+    <p class="muted">بوابة الشكاوى. اكتب شكواك أو سجّلها بصوتك، وهتوصل لفريق المتابعة. هتاخد رقم تتابع بيه الرد هنا.</p>
+    <form id="cForm">
+      <label>اسمك (اختياري)<input id="cName" maxlength="100"></label>
+      <label>رقم تليفون أو ميل للتواصل (اختياري)<input id="cContact" maxlength="100" dir="ltr"></label>
+      <label>الشكوى
+        <div class="area"><textarea id="cText" rows="6" placeholder="اشرح اللي حصل بالتفصيل..."></textarea><button type="button" id="micC" class="icon" aria-label="إملاء بالصوت"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f5c4a" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+      </label>
+      <div class="rec">
+        <button type="button" id="recBtn" class="ghost">سجّل شكواك بالصوت</button>
+        <span id="recState" class="muted"></span>
+        <audio id="recAudio" controls hidden></audio>
+        <button type="button" id="recDel" class="link" hidden>مسح التسجيل</button>
+      </div>
+      <label>صور أو مستندات (حتى 5 ملفات، 5 ميجا لكل ملف)
+        <input id="cFiles" type="file" multiple accept="image/*,.pdf,.doc,.docx">
+      </label>
+      <ul id="fileList" class="files"></ul>
+      <div id="cMsg" class="msg" hidden></div>
+      <button class="send big" id="cSend">إرسال الشكوى</button>
+    </form>
+  </div>
+</section>
+
+<section id="track" class="pane">
+  <div class="card">
+    <h2>متابعة شكواي</h2>
+    <form id="tForm" class="row"><input id="tId" placeholder="رقم المتابعة مثل EM-1A2B3C" dir="ltr"><button class="send">بحث</button></form>
+    <div id="tList"></div>
+  </div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
